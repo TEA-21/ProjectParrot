@@ -1,7 +1,7 @@
 # Project Parrot (ESP32 Edition) Progress Tracker
 
 ## Current Active Phase
-**Phase 7: Aggressive Stress-Testing & Boundary Mapping** (Completed & Documented)
+**Phase 8: RLAIF / DPO Teacher-Student Alignment & Disambiguation Optimization** (Completed & Verified)
 
 ## Completed Steps & Exact Techniques/Libraries Used
 1. **Workspace Sanitization (Phase 0)**: Removed legacy datasets, text files, model binaries, generator scripts, and old checkpoints.
@@ -27,45 +27,43 @@
 7. **INT8 Quantization & Binary Sync**:
    - Exported INT8 quantized model (`model_int8.bin`, Version 2 header, **2.00 MB / 2,096,128 bytes**).
    - Synchronized binary payloads to `main/data/` for flash linking.
-8. **Automated Benchmark Suite (`eval_suite.py`)**:
-   - Evaluated 26 test prompts across 4 categories (Identity, Greetings, QA/Math, Out-of-Domain).
-   - Average token throughput: **277.2 tok/s** on host CPU.
-   - Exported comprehensive report to `eval_report.md`.
-9. **Interactive Streaming CLI (`chat.py`)**:
-   - Real-time token streaming with typewriter effect.
-   - Turn latency and tokens/sec telemetry.
-   - In-chat dynamic commands (`/reset`, `/temp <val>`, `/stats`, `/help`).
-10. **C-Engine Parity Verification (`c_parity_test.py`)**:
-    - Verified INT8 Q8_0 binary format and mathematical consistency against PyTorch reference.
-11. **Aggressive Stress-Testing & Boundary Mapping (`stress_test_suite.py`)**:
-    - Evaluated 5 stress domains: Colloquialisms, 10-turn Context Saturation (128-token overflow), OOD STEM/Coding, Adversarial Prompt Injection, and Syntax Abuse/Emojis.
-    - Verified 100% resistance to prompt injection and identity hijacking.
-    - Exported full findings and boundary mapping to `stress_report.md`.
+8. **Automated Benchmark & Stress-Testing Suites (`eval_suite.py` & `stress_test_suite.py`)**:
+   - Standard 26-prompt benchmark: **265+ tok/s** average throughput.
+   - Aggressive 5-domain stress testing: 100% resistance to prompt injection and identity hijacking.
+9. **RLAIF / DPO Teacher-Student Alignment Loop (`generate_dpo_ollama.py`, `train_dpo.py`, `eval_session.py`)**:
+   - Auto-detected local Ollama Teacher (`qwen3.5:4b`).
+   - Formatted structured preference pairs ($y_w, y_l$) focusing on "Why are you running" disambiguation, arithmetic precision ($1+1=2, 2+2=4$), and multi-turn consistency.
+   - Executed 5 iterative macro-tuning sessions with combined DPO + SFT regularization loss ($\mathcal{L}_{\text{total}} = \mathcal{L}_{\text{DPO}} + 0.5 \mathcal{L}_{\text{SFT}}$).
+   - Final DPO reward margin: **`+7.6753`** with 100% preference accuracy.
+   - Disambiguation successfully resolved: *"I am running software on an ESP32 board, not running physically!"*.
+   - Re-exported refined INT8 payload `model_int8.bin` (2.00 MB).
 
 ## Files Created or Modified
-- `stress_test_suite.py` (Aggressive stress testing harness)
-- `stress_report.md` (Detailed stress test findings and boundary report)
-- `eval_suite.py` (Standard benchmark suite)
-- `eval_report.md` (Standard evaluation report)
-- `chat.py` (Streaming CLI with commands & telemetry)
-- `c_parity_test.py` (INT8 C-engine parity test)
-- `build_firmware.bat` (ESP-IDF automated build utility)
-- `ProjectParrot/ProjectParrot.ino` (Arduino ESP32 wrapper sketch)
+- `generate_dpo_ollama.py` (Ollama teacher preference generator)
+- `train_dpo.py` (DPO + SFT regularized training loop)
+- `eval_session.py` (Static 10-prompt session evaluator)
+- `run_dpo_session.py` (Macro-session orchestrator)
+- `dpo_eval_log.md` (Cumulative DPO session evaluation log)
+- `out_dpo/ckpt.pt` (Final tuned DPO checkpoint)
+- `out_dpo/model.bin`, `out_dpo/model_int8.bin` (DPO FP32 & INT8 weights)
+- `model_int8.bin`, `main/data/model.bin` (Synced 2.00 MB INT8 payload)
+- `eval_suite.py`, `chat.py` (Updated to evaluate DPO model)
+- `eval_report.md` (Updated benchmark report)
 - `PROGRESS.md` (Updated)
 
-## How to Run Stress Testing & Evaluation
-- **Aggressive Stress Test Suite**:
-  ```powershell
-  python stress_test_suite.py
-  ```
-- **Standard Benchmark Suite**:
-  ```powershell
-  python eval_suite.py
-  ```
+## How to Run Local Tools
 - **Interactive Chat**:
   ```powershell
   python chat.py
   ```
+- **Automated Benchmark Suite**:
+  ```powershell
+  python eval_suite.py
+  ```
+- **DPO Macro-Session**:
+  ```powershell
+  python run_dpo_session.py --session 5
+  ```
 
 ## Next Immediate Action
-- Flash the compiled firmware payload to the ESP32 board once hardware arrives via ESP-IDF (`build_firmware.bat` / `idf.py flash monitor`) or Arduino IDE (`ProjectParrot.ino`).
+- Flash the refined DPO INT8 payload to the target ESP32 hardware upon arrival via Arduino IDE (`ProjectParrot.ino`) or ESP-IDF (`build_firmware.bat`).

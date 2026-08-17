@@ -21,7 +21,7 @@ import sentencepiece as spm
 sys.path.insert(0, "llama2.c")
 from model import ModelArgs, Transformer
 
-CHECKPOINT_PATH = "llama2.c/out_stage2/ckpt.pt"
+CHECKPOINT_PATH = "out_dpo/ckpt.pt" if os.path.exists("out_dpo/ckpt.pt") else "llama2.c/out_stage2/ckpt.pt"
 TOKENIZER_PATH = "tok1024.model"
 REPORT_PATH = "eval_report.md"
 TEMPERATURE = 0.1

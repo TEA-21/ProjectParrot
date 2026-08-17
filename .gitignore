@@ -32,6 +32,8 @@ Thumbs.db
 *.ckpt
 out_stage1/
 out_stage2/*.pt
+out_dpo/*.pt
+out_dpo/model.bin
 llama2.c/out_stage1/
 llama2.c/out_stage2/*.pt
 llama2.c/data/tok1024_sft/*.pt
