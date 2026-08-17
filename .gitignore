@@ -1,0 +1,60 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C / C++ build outputs
+*.o
+*.obj
+*.exe
+*.dll
+*.so
+*.dylib
+build/
+.ninja_*
+ninja_log
+
+# Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large PyTorch model checkpoints (>100MB limit on GitHub)
+*.pt
+*.pth
+*.ckpt
+out_stage1/
+out_stage2/*.pt
+llama2.c/out_stage1/
+llama2.c/out_stage2/*.pt
+llama2.c/data/tok1024_sft/*.pt
+
+# Large raw pre-training datasets & intermediate binary shards
+tinystories_subset.txt
+train.bin
+val.bin
+train_sft.bin
+val_sft.bin
+llama2.c/data/tok1024/*.bin
+llama2.c/data/tok1024/00_val.bin
+llama2.c/data/tok1024/01_train.bin
+
+# Un-ignore the compiled ESP32 model payloads & tokenizer binaries
+!model_int8.bin
+!model.bin
+!tokenizer.bin
+!tok1024.model
+!tok1024.vocab
+!tok1024.bin
+!llama2.c/model_int8.bin
+!llama2.c/model.bin
+!llama2.c/tokenizer.bin
+!main/data/model.bin
+!main/data/tokenizer.bin
